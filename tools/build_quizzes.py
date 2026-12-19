@@ -45,6 +45,11 @@ END_BUTTONS = [
      '<a class="btn ghost" href="' + COURSE + '"\\1>See the 12-week course</a>'),
 ]
 
+# Dr O's photo on the "You're in good hands" screen: the animated picture of
+# Dr O with her two dogs on the beach (Dr O asked 19 Dec 2026), not the real photo.
+OLD_PHOTO = "https://assets.cdn.filesafe.space/1c9yr9nz1RAhczmH66u6/media/6af4ab59d3a37f5ae471f6e9.jpeg"
+NEW_PHOTO = "https://beachsideaft.github.io/WNC-Free-Resources/pictures/dr-o-with-dogs-animated.jpg"
+
 PAGE = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -71,6 +76,9 @@ for name, title in QUIZZES.items():
             code, n = re.subn(pattern, new, code, count=1)
             if n != 1:
                 raise SystemExit(f"{name}: end-of-quiz button not found")
+    if OLD_PHOTO not in code:
+        raise SystemExit(f"{name}: Dr O photo not found")
+    code = code.replace(OLD_PHOTO, NEW_PHOTO)
     if "Hf8xY4cnAxgIAUuAS3v9" in code:
         raise SystemExit(f"{name}: still sends answers to Sassy Funnels")
     out = ROOT / "quizzes" / name / "index.html"
